@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#921d26">
+  <title>Pengumuman Kelulusan | SDN 216/II Maju Jaya</title>
+  <style>
+    :root {
+      --primary: #971f25;
+      --primary-dark: #68151c;
+      --primary-soft: #fff5f3;
+      --accent: #d7aa50;
+      --green: #057a55;
+      --green-soft: #eefcf5;
+      --ink: #111827;
+      --muted: #64748b;
+      --line: #e5e7eb;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255,255,255,.16), transparent 35%),
+        linear-gradient(135deg, #54131b 0%, #841b24 48%, #b9312f 100%);
+      overflow-x: hidden;
+    }
+    .orb {
+      position: fixed;
+      top: 50%;
+      width: 292px;
+      height: 292px;
+      border-radius: 999px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      opacity: .12;
+      z-index: 0;
+    }
+    .orb-left { left: -128px; background: #f7d58b; }
+    .orb-right { right: -128px; background: #f5d0c8; }
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 38px 18px;
+    }
+    .column {
+      width: min(780px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .brand { color: #fff; width: 100%; margin-bottom: 24px; }
+    .logo-wrap {
+      width: 116px; height: 116px;
+      margin: 0 auto 15px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      padding: 9px;
+      background: white;
+      border: 4px solid rgba(255,255,255,.40);
+      box-shadow: 0 16px 35px rgba(31,10,12,.27);
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #f5d67c;
+      font-size: 12px;
+      letter-spacing: .34em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 3vw, 30px);
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .subtitle { margin: 8px 0 0; color: rgba(255,255,255,.83); font-size: 14px; }
+    .card {
+      width: min(430px, 100%);
+      margin: 0 auto;
+      padding: 27px 23px 23px;
+      background: var(--card);
+      border-radius: 27px;
+      box-shadow: 0 24px 68px rgba(25,10,10,.31);
+    }
+    .card h2 { font-size: 21px; margin: 0 0 8px; }
+    .guide { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 0 0 21px; }
+    .field { margin-bottom: 15px; text-align: left; }
+    .field label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #334155; }
+    .input {
+      position: relative;
+      display: flex; align-items: center;
+      border: 1px solid #d8dee8;
+      background: #f8fafc;
+      border-radius: 13px;
+      height: 50px;
+      transition: .18s ease;
+    }
+    .input:focus-within { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(151,31,37,.11); }
+    .input svg { width: 18px; height: 18px; margin-left: 14px; color: #94a3b8; flex: none; }
+    .input input {
+      width: 100%; min-width: 0; border: 0; outline: 0; background: transparent;
+      padding: 0 14px 0 11px; height: 100%; font-size: 14px; color: #172033;
+    }
+    .input input.name { text-transform: uppercase; font-weight: 600; }
+    .input input::placeholder { font-weight: 400; text-transform: none; color: #94a3b8; }
+    .btn {
+      width: 100%; height: 50px; border: 0; border-radius: 13px;
+      background: var(--primary); color: #fff; font-weight: 750; font-size: 14px;
+      cursor: pointer; transition: .18s ease; box-shadow: 0 10px 20px rgba(151,31,37,.20);
+    }
+    .btn:hover { background: #7c1820; transform: translateY(-1px); }
+    .btn:disabled { opacity: .7; cursor: wait; transform: none; }
+    .error {
+      display: none; margin: 2px 0 15px; padding: 11px 12px;
+      text-align: left; background: #fff1f2; color: #a31526; border: 1px solid #ffe0e5;
+      border-radius: 11px; font-size: 13px; line-height: 1.45;
+    }
+    .secure { margin: 20px 0 0; color: #94a3b8; font-size: 12px; display:flex; align-items:center; justify-content:center; gap:6px; }
+    .secure svg { width: 14px; height: 14px; }
+    footer { margin-top: 24px; width: 100%; text-align: center; color: rgba(255,255,255,.76); font-size: 12px; }
+    #resultView { display: none; width: min(750px, 100%); }
+    .result-card {
+      width: 100%; border-radius: 29px; overflow: hidden; background: #fff;
+      box-shadow: 0 25px 72px rgba(26,8,12,.32);
+    }
+    .result-head {
+      padding: 23px 20px 25px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), #c64739);
+      text-align: center;
+    }
+    .result-head .logo-wrap { width: 94px; height: 94px; margin-bottom: 12px; }
+    .result-head h1 { font-size: clamp(20px, 3vw, 25px); }
+    .result-body { text-align: center; padding: 31px 25px 25px; }
+    .result-label { color: #94a3b8; text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: .26em; margin: 0; }
+    .student-intro { color: #475569; font-size: 14px; margin: 17px 0 9px; }
+    #studentName { font-size: clamp(24px, 4vw, 31px); font-weight: 850; text-transform: uppercase; margin: 0 0 18px; color: #111827; }
+    .nisn-box {
+      display: inline-block; min-width: 205px; padding: 12px 18px; margin-bottom: 23px;
+      border-radius: 14px; background: #f8fafc; border: 1px solid #eef2f7;
+    }
+    .nisn-box small { display:block; color:#94a3b8; font-size:10.5px; letter-spacing:.2em; font-weight:800; }
+    #nisnMasked { display:block; margin-top:5px; font-size:15px; letter-spacing:.1em; font-weight:750; color:#334155; }
+    .status {
+      width: min(480px, 100%); margin: 0 auto 20px; padding: 20px 15px;
+      border: 2px solid #b9eed8; border-radius: 20px; background: var(--green-soft);
+      color: var(--green);
+    }
+    .status svg { width: 43px; height: 43px; }
+    .status small { display: block; margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .3em; }
+    .status strong { display: block; font-size: 45px; letter-spacing: .08em; line-height: 1.18; }
+    .congrats { max-width: 540px; margin: 0 auto; color: #64748b; font-size: 14px; line-height: 1.7; }
+    .actions { display: flex; justify-content:center; gap: 10px; border-top: 1px solid #f0f2f5; margin-top: 26px; padding-top: 21px; }
+    .action { height: 46px; border-radius: 12px; padding: 0 23px; border: 1px solid #e2e8f0; background: #fff; color:#475569; font-weight:700; cursor:pointer; }
+    .action.primary { color:#fff; background:var(--primary); border-color: var(--primary); }
+    @media (max-width: 560px) {
+      .page { align-items: flex-start; padding-top: 22px; }
+      .brand { margin-bottom: 19px; }
+      .logo-wrap { width: 99px; height: 99px; }
+      .card { padding: 24px 18px 20px; border-radius: 23px; }
+      .orb { width: 176px; height: 176px; }
+      .orb-left { left: -95px; } .orb-right { right: -95px; }
+      .actions { flex-direction: column-reverse; }
+      .action { width: 100%; }
+    }
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff; }
+      .orb, #loginView, .actions { display:none !important; }
+      .page { min-height: 0; padding: 0; }
+      #resultView { display: block !important; width:100%; }
+      .result-card { box-shadow:none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-left"></div>
+  <div class="orb orb-right"></div>
+  <main class="page">
+    <section class="column" id="loginView">
+      <header class="brand">
+        <div class="logo-wrap"><img src="assets/logo-sdn-216.jpg" alt="Logo SDN 216/II Maju Jaya"></div>
+        <p class="eyebrow">Pengumuman Kelulusan</p>
+        <h1>SDN 216/II Maju Jaya</h1>
+        <p class="subtitle">Pengumuman Hasil Kelulusan Peserta Didik</p>
+      </header>
+      <div class="card">
+        <h2>Cek Kelulusan</h2>
+        <p class="guide">Masukkan nama lengkap dan NISN peserta didik untuk melihat hasil.</p>
+        <form id="loginForm" autocomplete="off">
+          <div class="field">
+            <label for="name">Nama Peserta Didik</label>
+            <div class="input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4-6.3 8-6.3S19 16.8 20 21"/></svg>
+              <input class="name" id="name" type="text" required placeholder="Masukkan nama lengkap">
+            </div>
+          </div>
+          <div class="field">
+            <label for="nisn">Password / NISN</label>
+            <div class="input">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <input id="nisn" type="password" inputmode="numeric" maxlength="10" required placeholder="Masukkan NISN">
+            </div>
+          </div>
+          <div class="error" id="errorMessage" role="alert"></div>
+          <button class="btn" id="submitButton" type="submit">Lihat Pengumuman</button>
+        </form>
+        <p class="secure">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Akses hanya untuk peserta didik terdaftar
+        </p>
+      </div>
+      <footer>© 2026 SDN 216/II Maju Jaya · Pengumuman Kelulusan</footer>
+    </section>
+
+    <section id="resultView">
+      <article class="result-card">
+        <div class="result-head">
+          <div class="logo-wrap"><img src="assets/logo-sdn-216.jpg" alt="Logo SDN 216/II Maju Jaya"></div>
+          <p class="eyebrow">Pengumuman Kelulusan</p>
+          <h1>SDN 216/II Maju Jaya</h1>
+          <p class="subtitle">Pengumuman Hasil Kelulusan Peserta Didik</p>
+        </div>
+        <div class="result-body">
+          <p class="result-label">Hasil Kelulusan</p>
+          <p class="student-intro">Dengan bangga diumumkan bahwa:</p>
+          <h2 id="studentName"></h2>
+          <div class="nisn-box"><small>NISN</small><span id="nisnMasked"></span></div>
+          <div class="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-7"/></svg>
+            <small>DINYATAKAN</small>
+            <strong>LULUS</strong>
+          </div>
+          <p class="congrats">Selamat atas kelulusan yang telah diraih. Teruslah belajar, menjaga karakter baik, dan meraih cita-cita dengan penuh semangat.</p>
+          <div class="actions">
+            <button class="action" id="logoutButton" type="button">Keluar</button>
+            <button class="action primary" type="button" onclick="window.print()">Cetak Hasil</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    const validCredentials = new Set([
+      "14bc23e93c9631a9950765706b5b0f1019469aea24aac24d8d4ed70deb7d0112",
+      "c6ec4c23bf7f2138c5f1b3491d6921dfecf1c875787b0e29e8a02b56c5a35d43",
+      "3893d802e7a000835898707d49f34093c7e2dfba2a7bbb0f30beab2d278c125d",
+      "8a548b7df0bcc456306ea9df4f052036f486702787f4a4b89d9deeb7111dba6e",
+      "1eb065c51249dd1d78ef53651317da74a7369d92e42f41d19ff31d10205510ed",
+      "e0e04ada25d9b207d73866516262ce61331f87523637cf6d374ee5f88fb645ce",
+      "f6bdcb19c154449fbd658c610c79c29d6f059720481ccd1d2c90a71e5e4d7ace",
+      "964a4d29aa12d4179464979bd263752c3e831484be09aa58ee79fdc375a674a9",
+      "1174f6bd024f80d36659505ea0989eea79895e2f5ac6f8c499fced26f3bcaf19",
+      "fbf9d51e7df6dc8bd3ac573ba079263ac5dd2bbb4820bde5dc93e80db48f17f4",
+      "9ead4b12c4e334864ce1931403304485c032380b05789a9e19e2a539b4877b01",
+      "b164d901c02f8fcd01dd4ee09aa9673f5449ba8d3beef498d3334d78f926af6c",
+      "b4c6de1f635b386d99a225517267dce0d8b4200a16aceaa326cd4ca47362a465",
+      "d5292d9e892c1dfce1429577345224cd6fd06458ffceb38e8963c13f3e8c2981",
+      "09579ac01f5f5d6a359519a66e8d761e3433e0a74bf2d569b8abac532b25e8bf",
+      "a8c8bae9022c4dac260864f48ad26631db44cf635f30a28fef28593947a162bc",
+      "d25805e71b7485b592d93ce7bf2719b1aafca4e2b906d550cb54100d96f1ca42",
+      "14b30be7eaacdeeb108f8054d965b80f167c8f73a05a1754c8c71dd58f3fedd5",
+      "62e439d28b3aff2b4cbaa8b386b95ce16b16807a396f8759a508c4a9627def02",
+      "3058e6ddc9796c411f3cd836420ad9435f6e826a6907d382348136c397587708",
+      "87f96163f22bef30ccbee39dc429ad3e3e62c593964a996545303692bcef62ee",
+      "5d798e1e7972a4ecdb38f7a165a5f07379804c63107acc82893fc4e7bf90bb6c"
+    ]);
+
+    const loginForm = document.getElementById("loginForm");
+    const errorMessage = document.getElementById("errorMessage");
+    const submitButton = document.getElementById("submitButton");
+    const loginView = document.getElementById("loginView");
+    const resultView = document.getElementById("resultView");
+    let failedAttempts = 0;
+    let blockedUntil = 0;
+
+    function normalizeName(value) {
+      return value
+        .replace(/[’`]/g, "'")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toUpperCase();
+    }
+
+    async function sha256(value) {
+      const bytes = new TextEncoder().encode(value);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = "block";
+    }
+
+    function maskNisn(nisn) {
+      return nisn.slice(0, 3) + "•••••" + nisn.slice(-2);
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (Date.now() < blockedUntil) {
+        showError("Terlalu banyak percobaan. Silakan tunggu 30 detik kemudian coba kembali.");
+        return;
+      }
+      errorMessage.style.display = "none";
+      submitButton.disabled = true;
+      submitButton.textContent = "Memeriksa Data...";
+      const name = normalizeName(document.getElementById("name").value);
+      const nisn = document.getElementById("nisn").value.replace(/\D/g, "");
+      const hash = await sha256(name + "|" + nisn);
+
+      if (validCredentials.has(hash)) {
+        failedAttempts = 0;
+        document.getElementById("studentName").textContent = name;
+        document.getElementById("nisnMasked").textContent = maskNisn(nisn);
+        loginView.style.display = "none";
+        resultView.style.display = "block";
+      } else {
+        failedAttempts += 1;
+        if (failedAttempts >= 3) {
+          failedAttempts = 0;
+          blockedUntil = Date.now() + 30000;
+          showError("Data tidak ditemukan. Login dikunci sementara selama 30 detik.");
+        } else {
+          showError("Nama peserta didik atau NISN tidak sesuai. Silakan periksa kembali.");
+        }
+      }
+      submitButton.disabled = false;
+      submitButton.textContent = "Lihat Pengumuman";
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      loginForm.reset();
+      errorMessage.style.display = "none";
+      resultView.style.display = "none";
+      loginView.style.display = "flex";
+    });
+  </script>
+</body>
+</html>
